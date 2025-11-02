@@ -15,7 +15,7 @@ function HomePage(){
 
     const handleSearch = (query) => {
         setSearchQuery(query);
-        setSelectedCategory('');
+        setSelectedCategory('all');
     }
 
     return (

@@ -50,6 +50,35 @@
   border-radius: 4px;
 }
 
-.skeleton-text.short {
-  width: 60%;
+
+.load-more-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.load-more-container button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.load-more-container button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.load-more-container button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.load-more-container p {
+  color: #555;
+  font-style: italic;
+  margin-top: 10px;
 }

@@ -6,42 +6,44 @@ const ContentArea = ({selectedCategory, searchQuery}) => {
     const [articles, setArticles] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [page, setPage] = useState(1);
 
-    const apiKey = import.meta.env.VITE_GNEWS_KEY;
+    const pageSize = 9;
+    const MAX_LOAD_MORE = 2;
 
     useEffect(() => {
         const fetchNews = async () => {
+            // setArticles([]);
             setLoading(true);
             setError(null);
             try{
-                let url;
-                if(searchQuery){
-                    url = `https://gnews.io/api/v4/top-headlines?topic=${searchQuery}&country=in&lang=en&max=6&token=${apiKey}`;
-                } else if(selectedCategory === 'all'){
-                    url = `https://gnews.io/api/v4/top-headlines?country=in&lang=en&max=6&token=${apiKey}`;
-                } else {
-                    url = `https://gnews.io/api/v4/top-headlines?topic=${selectedCategory}&country=in&lang=en&max=6&token=${apiKey}`
-                }
+               let url = `http://localhost:9000/api/news?page=${page}`;
+
+               if(searchQuery){
+                   url += `&q=${encodeURIComponent(searchQuery)}`;
+               } else if(selectedCategory && selectedCategory !== "all"){
+                 url += `&category=${selectedCategory}`;
+                } 
 
                 const response = await fetch(url);
-
                 if(!response.ok){
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
 
                 const data = await response.json();
+                if(page == 1) setArticles(data.articles);
+                else setArticles(prev => [...prev, ...data.articles]);
 
-                setArticles(data.articles);
-                setLoading(false);
             } catch(error) {
                 console.error("Error fetching news: ", error);
                 setError("Failed to fetch news. Please try again later.");
+            }finally{
                 setLoading(false);
             }
         };
 
         fetchNews();
-    }, [selectedCategory, searchQuery]);
+    }, [selectedCategory, searchQuery, page]);
 
     if (loading) {
     // Show 6 skeletons like cards
@@ -68,6 +70,7 @@ const ContentArea = ({selectedCategory, searchQuery}) => {
 
 
   return (
+    <>
     <div className="content-area">
         {articles.map((article, index) => (
             <Card 
@@ -80,6 +83,15 @@ const ContentArea = ({selectedCategory, searchQuery}) => {
             />
         ))}
     </div>
+
+    <div className="load-more-container">
+        {page <= MAX_LOAD_MORE ? (
+            <button onClick={() => setPage(prev => prev + 1)}>Load More...</button>
+        ): (
+            <p>No more articles to load.</p>
+        )}
+    </div>
+    </>
   );
 }
 
