@@ -17,7 +17,8 @@ const ContentArea = ({selectedCategory, searchQuery}) => {
             setLoading(true);
             setError(null);
             try{
-               let url = `http://localhost:9000/api/news?page=${page}`;
+               const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:9000';
+               let url = `${apiUrl}/api/news?page=${page}`;
 
                if(searchQuery){
                    url += `&q=${encodeURIComponent(searchQuery)}`;
