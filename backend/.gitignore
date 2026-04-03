@@ -1,2 +1,21 @@
-node_modules
+# Dependencies
+# This folder contains all downloaded packages. It can be rebuilt with 'npm install'
+node_modules/
+
+# Environment Variables
+# CRITICAL: This file contains all your secret API keys and passwords.
+# Never, ever push this to GitHub!
 .env
+
+# Logs
+# Ignore log files
+logs/
+*.log
+npm-debug.log*
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE directories
+.idea/
