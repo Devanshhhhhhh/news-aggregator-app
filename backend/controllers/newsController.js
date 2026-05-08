@@ -1,4 +1,3 @@
-// controllers/newsController.js
 import axios from 'axios';
 import config from '../config/config.js';
 
@@ -8,7 +7,6 @@ export const getNews = async (req, res) => {
     const pageNumber = parseInt(page) || 1;
     const pageSize = 9;
 
-    // Check if API key is configured
     if (!config.gnewsApiKey) {
         console.error("GNEWS_API_KEY is not set.");
         return res.status(500).json({ error: "Server configuration error" });

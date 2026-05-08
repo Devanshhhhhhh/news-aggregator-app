@@ -44,12 +44,10 @@ app.get("/", (req, res) => {
   res.send("Backend is running.");
 });
 
-// --- Define API Routes ---
-// I've added '/api' to your routes to keep them grouped.
+// API Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/news', newsRoutes); // Your news route is now /api/news
+app.use('/api/news', newsRoutes);
 
-// Start server
 const PORT = process.env.PORT || 9000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

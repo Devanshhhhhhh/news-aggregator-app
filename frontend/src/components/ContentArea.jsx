@@ -24,7 +24,7 @@ const ContentArea = ({selectedCategory, searchQuery}) => {
                    url += `&q=${encodeURIComponent(searchQuery)}`;
                } else if(selectedCategory && selectedCategory !== "all"){
                  url += `&category=${selectedCategory}`;
-                } 
+                }
 
                 const response = await fetch(url);
                 if(!response.ok){
